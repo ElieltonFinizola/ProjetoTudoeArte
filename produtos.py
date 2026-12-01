@@ -137,13 +137,22 @@ def alterar_produto():
 
 
 # DELETE - Excluir produto
+
 def excluir_produto():
+    from pedidos import pedidos
+
     print("\n--- EXCLUSÃO DE PRODUTO ---")
 
     codigo = input("Informe o código do produto: ").strip()
 
     for produto in produtos:
         if produto["codigo"] == codigo:
+
+            for pedido in pedidos:
+                if pedido["codigo"] == codigo:
+                    print("Não é possível excluir este produto!")
+                    print("Existem pedidos vinculados ao produto.")
+                    return
 
             print("Produto encontrado:", produto["nome"])
 
@@ -160,6 +169,7 @@ def excluir_produto():
             return
 
     print("Produto não encontrado!")
+
 
 
 # Menu de gerenciamento de produtos

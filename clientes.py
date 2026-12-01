@@ -80,13 +80,22 @@ def alterar_cliente():
 
 
 # DELETE - Excluir cliente
+
 def excluir_cliente():
+    from pedidos import pedidos
+
     print("\n--- EXCLUSÃO DE CLIENTE ---")
 
     cpf = input("Informe o CPF do cliente: ").strip()
 
     for cliente in clientes:
         if cliente["cpf"] == cpf:
+
+            for pedido in pedidos:
+                if pedido["cpf"] == cpf:
+                    print("Não é possível excluir este cliente!")
+                    print("Existem pedidos vinculados ao cliente.")
+                    return
 
             print("Cliente encontrado:", cliente["nome"])
 
@@ -103,6 +112,7 @@ def excluir_cliente():
             return
 
     print("Cliente não encontrado!")
+
 
 
 # Menu de gerenciamento de clientes

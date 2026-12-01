@@ -130,6 +130,60 @@ def listar_pedidos():
     print("-" * 45)
 
 
+def cancelar_pedido():
+    print("\n--- CANCELAMENTO DE PEDIDOS ---")
+
+    if not pedidos:
+        print("Nenhum pedido cadastrado.")
+        return
+
+    listar_pedidos()
+
+    try:
+        numero = int(input("Informe o número do pedido: "))
+    except ValueError:
+        print("Número de pedido inválido!")
+        return
+
+    for pedido in pedidos:
+        if pedido["numero"] == numero:
+
+            if pedido["status"] == "Cancelado":
+                print("Este pedido já foi cancelado!")
+                return
+
+            produto_selecionado = None
+
+            for produto in produtos:
+                if produto["codigo"] == pedido["codigo"]:
+                    produto_selecionado = produto
+                    break
+
+            if produto_selecionado is None:
+                print("Produto vinculado não encontrado!")
+                return
+
+            confirmar = input(
+                "Confirma o cancelamento? (S/N): "
+            ).strip().upper()
+
+            if confirmar != "S":
+                print("Operação cancelada!")
+                return
+
+            produto_selecionado["estoque"] += pedido["quantidade"]
+
+            pedido["status"] = "Cancelado"
+
+            print("Pedido cancelado com sucesso!")
+            print("Quantidade devolvida ao estoque!")
+            return
+
+    print("Pedido não encontrado!")
+
+
+
+
 def menu_pedidos():
     while True:
         print("\n" + "=" * 45)
@@ -137,6 +191,7 @@ def menu_pedidos():
         print("=" * 45)
         print("1 - Cadastrar pedido")
         print("2 - Consultar pedidos")
+        print("3 - Cancelar pedido")
         print("0 - Voltar ao menu principal")
 
         opcao = input("Digite a opção desejada: ")
@@ -147,8 +202,12 @@ def menu_pedidos():
         elif opcao == "2":
             listar_pedidos()
 
+        elif opcao == "3":
+            cancelar_pedido()
+
         elif opcao == "0":
             break
 
         else:
             print("Opção inválida!")
+

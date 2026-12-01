@@ -5,6 +5,28 @@ import math
 produtos = []
 
 
+# Função auxiliar para validar preços e estoque
+def validar_valores(custo, venda, estoque):
+
+    if not math.isfinite(custo) or not math.isfinite(venda):
+        print("Informe preços válidos!")
+        return False
+
+    if custo <= 0 or venda <= 0:
+        print("Os preços devem ser maiores que zero!")
+        return False
+
+    if venda < custo:
+        print("O preço de venda não pode ser menor que o custo!")
+        return False
+
+    if estoque < 0:
+        print("O estoque não pode ser negativo!")
+        return False
+
+    return True
+
+
 # CREATE - Cadastrar produto
 def cadastrar_produto():
     print("\n--- CADASTRO DE PRODUTOS ---")
@@ -31,20 +53,7 @@ def cadastrar_produto():
         print("Informe valores numéricos válidos!")
         return
 
-    if not math.isfinite(custo) or not math.isfinite(venda):
-        print("Informe preços válidos!")
-        return
-
-    if custo <= 0 or venda <= 0:
-        print("Os preços devem ser maiores que zero!")
-        return
-
-    if venda < custo:
-        print("O preço de venda não pode ser menor que o custo!")
-        return
-
-    if estoque < 0:
-        print("O estoque não pode ser negativo!")
+    if not validar_valores(custo, venda, estoque):
         return
 
     produto = {
@@ -85,6 +94,74 @@ def listar_produtos():
     print("-" * 45)
 
 
+# UPDATE - Alterar produto
+def alterar_produto():
+    print("\n--- ALTERAÇÃO DE PRODUTO ---")
+
+    codigo = input("Informe o código do produto: ").strip()
+
+    for produto in produtos:
+        if produto["codigo"] == codigo:
+
+            print("Produto encontrado:", produto["nome"])
+
+            nome = input("Novo nome: ").strip()
+            categoria = input("Nova categoria: ").strip()
+
+            if not nome or not categoria:
+                print("Todos os campos são obrigatórios!")
+                return
+
+            try:
+                custo = float(input("Novo preço de custo: R$ ").replace(",", "."))
+                venda = float(input("Novo preço de venda: R$ ").replace(",", "."))
+                estoque = int(input("Nova quantidade em estoque: "))
+
+            except ValueError:
+                print("Informe valores numéricos válidos!")
+                return
+
+            if not validar_valores(custo, venda, estoque):
+                return
+
+            produto["nome"] = nome
+            produto["categoria"] = categoria
+            produto["custo"] = custo
+            produto["venda"] = venda
+            produto["estoque"] = estoque
+
+            print("Produto atualizado com sucesso!")
+            return
+
+    print("Produto não encontrado!")
+
+
+# DELETE - Excluir produto
+def excluir_produto():
+    print("\n--- EXCLUSÃO DE PRODUTO ---")
+
+    codigo = input("Informe o código do produto: ").strip()
+
+    for produto in produtos:
+        if produto["codigo"] == codigo:
+
+            print("Produto encontrado:", produto["nome"])
+
+            confirmar = input(
+                "Confirma a exclusão? (S/N): "
+            ).strip().upper()
+
+            if confirmar == "S":
+                produtos.remove(produto)
+                print("Produto excluído com sucesso!")
+            else:
+                print("Exclusão cancelada!")
+
+            return
+
+    print("Produto não encontrado!")
+
+
 # Menu de gerenciamento de produtos
 def menu_produtos():
     while True:
@@ -93,6 +170,8 @@ def menu_produtos():
         print("=" * 45)
         print("1 - Cadastrar produto")
         print("2 - Consultar produtos")
+        print("3 - Alterar produto")
+        print("4 - Excluir produto")
         print("0 - Voltar ao menu principal")
 
         opcao = input("Digite a opção desejada: ")
@@ -102,6 +181,12 @@ def menu_produtos():
 
         elif opcao == "2":
             listar_produtos()
+
+        elif opcao == "3":
+            alterar_produto()
+
+        elif opcao == "4":
+            excluir_produto()
 
         elif opcao == "0":
             break

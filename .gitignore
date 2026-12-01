@@ -1,0 +1,15 @@
+
+# Arquivos temporarios do Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Arquivos do macOS
+.DS_Store
+
+# Ambientes virtuais
+.venv/
+venv/
+
+# Configuracoes locais
+.vscode/

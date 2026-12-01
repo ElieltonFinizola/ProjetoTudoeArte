@@ -2,6 +2,8 @@
 from clientes import menu_clientes
 from produtos import menu_produtos
 from pedidos import menu_pedidos
+from estoque import menu_estoque
+from relatorios import relatorio_vendas
 
 
 def menu_principal():
@@ -33,13 +35,19 @@ def menu_principal():
             menu_pedidos()
 
         elif opcao == "4":
-            print("Controle de estoque")
+            menu_estoque()
 
         elif opcao == "5":
-            print("Relatório de vendas")
+            relatorio_vendas()
 
         elif opcao == "6":
-            print("TudoeArte - Projeto da disciplina de Coding")
+            print("\n--- SOBRE O SISTEMA ---")
+            print("Sistema: TudoeArte")
+            print("Versão: 1.0")
+            print("Disciplina: Coding")
+            print("Curso: Análise e Desenvolvimento de Sistemas")
+            print("Linguagem: Python")
+            print("Armazenamento: Listas em memória")
 
         elif opcao == "0":
             print("Obrigado por utilizar o sistema TudoeArte!")

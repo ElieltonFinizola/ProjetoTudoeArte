@@ -1,4 +1,7 @@
 
+from clientes import menu_clientes
+
+
 def menu_principal():
     while True:
         print("\n" + "=" * 50)
@@ -19,7 +22,7 @@ def menu_principal():
         opcao = input("Digite a opção desejada: ")
 
         if opcao == "1":
-            print("Gerenciamento de clientes")
+            menu_clientes()
 
         elif opcao == "2":
             print("Gerenciamento de produtos")
@@ -44,4 +47,5 @@ def menu_principal():
             print("Opção inválida! Tente novamente.")
 
 
-menu_principal()
+if __name__ == "__main__":
+    menu_principal()

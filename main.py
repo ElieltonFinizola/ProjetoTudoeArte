@@ -1,6 +1,7 @@
 
 from clientes import menu_clientes
 from produtos import menu_produtos
+from pedidos import menu_pedidos
 
 
 def menu_principal():
@@ -29,7 +30,7 @@ def menu_principal():
             menu_produtos()
 
         elif opcao == "3":
-            print("Gerenciamento de pedidos")
+            menu_pedidos()
 
         elif opcao == "4":
             print("Controle de estoque")

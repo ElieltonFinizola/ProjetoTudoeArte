@@ -1,0 +1,47 @@
+
+def menu_principal():
+    while True:
+        print("\n" + "=" * 50)
+        print("                  TUDOEARTE")
+        print("    Sistema de Gerenciamento de Personalizados")
+        print("=" * 50)
+
+        print("\nMENU PRINCIPAL")
+        print("1 - Gerenciar clientes")
+        print("2 - Gerenciar produtos")
+        print("3 - Gerenciar pedidos")
+        print("4 - Controle de estoque")
+        print("5 - Relatório de vendas")
+        print("6 - Sobre o sistema")
+        print("0 - Sair")
+        print("=" * 50)
+
+        opcao = input("Digite a opção desejada: ")
+
+        if opcao == "1":
+            print("Gerenciamento de clientes")
+
+        elif opcao == "2":
+            print("Gerenciamento de produtos")
+
+        elif opcao == "3":
+            print("Gerenciamento de pedidos")
+
+        elif opcao == "4":
+            print("Controle de estoque")
+
+        elif opcao == "5":
+            print("Relatório de vendas")
+
+        elif opcao == "6":
+            print("TudoeArte - Projeto da disciplina de Coding")
+
+        elif opcao == "0":
+            print("Obrigado por utilizar o sistema TudoeArte!")
+            break
+
+        else:
+            print("Opção inválida! Tente novamente.")
+
+
+menu_principal()

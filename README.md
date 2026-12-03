@@ -25,6 +25,7 @@ e regras de negócio.
 - Curso: Análise e Desenvolvimento de Sistemas
 - Disciplina: Coding
 - Professor: Joseph Donald de Maceno Vieira
+- Aluno: Elielton Da Silva Martins
 - Ano: 2026
 - Versão do sistema: 1.0
 
